@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cat Explorer · Panel</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-inline"><span class="logo">🐾</span> <strong>Cat Explorer</strong></div>
+    <div class="user-box">
+      <span id="user-name" class="muted"></span>
+      <button id="logout" class="btn ghost">Cerrar sesión</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="search-section">
+      <h2>Buscar razas de gatos</h2>
+      <p class="muted">Escribe y los resultados se consultan en tiempo real a The Cat API a través del backend.</p>
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input id="search" type="search" placeholder="Ej: bengal, persian, sib…" maxlength="50" autocomplete="off" />
+        <span id="search-spinner" class="spinner hidden"></span>
+      </div>
+      <p id="search-status" class="muted small"></p>
+      <p id="source-badge" class="badge hidden"></p>
+    </section>
+
+    <div id="fact-box" class="fact hidden">
+      <span>💡 <strong>¿Sabías que…?</strong> <span id="fact-text"></span></span>
+      <button id="new-fact" class="btn ghost small-btn">Otro dato</button>
+    </div>
+
+    <div id="dash-alert" class="alert hidden" role="alert"></div>
+
+    <section>
+      <div class="section-head">
+        <h3 id="results-title">Todas las razas</h3>
+      </div>
+      <div id="breeds" class="grid breeds-grid"></div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <h3>Galería aleatoria</h3>
+        <button id="refresh-gallery" class="btn ghost">↻ Nuevas fotos</button>
+      </div>
+      <div id="gallery" class="grid gallery-grid"></div>
+    </section>
+  </main>
+
+  <!-- Detalle de raza -->
+  <dialog id="breed-modal" class="modal">
+    <button class="modal-close" id="modal-close" aria-label="Cerrar">×</button>
+    <div id="modal-content"></div>
+  </dialog>
+
+  <script src="js/api.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

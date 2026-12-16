@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cat Explorer · Acceso</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="auth-page">
+  <main class="auth-card">
+    <header class="brand">
+      <span class="logo">🐾</span>
+      <h1>Cat Explorer</h1>
+      <p class="muted">Inicia sesión para explorar razas de gatos</p>
+    </header>
+
+    <div class="tabs" role="tablist">
+      <button class="tab active" data-tab="login" role="tab">Iniciar sesión</button>
+      <button class="tab" data-tab="register" role="tab">Registrarse</button>
+    </div>
+
+    <div id="alert" class="alert hidden" role="alert"></div>
+
+    <!-- LOGIN -->
+    <form id="login-form" class="form" novalidate>
+      <div class="field">
+        <label for="login-email">Correo electrónico</label>
+        <input id="login-email" name="email" type="text" inputmode="email" autocomplete="email" spellcheck="false" required />
+        <small class="error" data-error-for="email"></small>
+      </div>
+      <div class="field">
+        <label for="login-password">Contraseña</label>
+        <input id="login-password" name="password" type="password" autocomplete="current-password" required />
+        <small class="error" data-error-for="password"></small>
+      </div>
+      <button type="submit" class="btn primary">Entrar</button>
+      <p class="muted center">¿No tienes cuenta? <a href="#" data-switch="register">Regístrate</a></p>
+    </form>
+
+    <!-- REGISTRO -->
+    <form id="register-form" class="form hidden" novalidate>
+      <div class="row">
+        <div class="field">
+          <label for="reg-first">Nombre</label>
+          <input id="reg-first" name="first_name" autocomplete="given-name" required minlength="2" maxlength="50" />
+          <small class="error" data-error-for="first_name"></small>
+        </div>
+        <div class="field">
+          <label for="reg-last">Apellido</label>
+          <input id="reg-last" name="last_name" autocomplete="family-name" required minlength="2" maxlength="50" />
+          <small class="error" data-error-for="last_name"></small>
+        </div>
+      </div>
+      <div class="field">
+        <label for="reg-email">Correo electrónico</label>
+        <input id="reg-email" name="email" type="text" inputmode="email" autocomplete="email" spellcheck="false" required />
+        <small class="error" data-error-for="email"></small>
+        <small class="hint" id="email-hint"></small>
+      </div>
+      <div class="field">
+        <label for="reg-password">Contraseña</label>
+        <input id="reg-password" name="password" type="password" autocomplete="new-password" required />
+        <ul class="pw-rules" id="pw-rules">
+          <li data-rule="len">Mínimo 8 caracteres</li>
+          <li data-rule="upper">Una mayúscula</li>
+          <li data-rule="lower">Una minúscula</li>
+          <li data-rule="digit">Un número</li>
+        </ul>
+        <small class="error" data-error-for="password"></small>
+      </div>
+      <div class="field">
+        <label for="reg-confirm">Confirmar contraseña</label>
+        <input id="reg-confirm" name="confirm_password" type="password" autocomplete="new-password" required />
+        <small class="error" data-error-for="confirm_password"></small>
+      </div>
+      <button type="submit" class="btn primary">Crear cuenta</button>
+      <p class="muted center">¿Ya tienes cuenta? <a href="#" data-switch="login">Inicia sesión</a></p>
+    </form>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>
